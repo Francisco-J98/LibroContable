@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/ModalExportarController.cs" id="1_script"]
+
+[node name="ModalExportar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Velo" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Ventana" type="PanelContainer" parent="Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Ventana"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar Contabilidad / Exportar Excel"
+vertical_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Período seleccionado"
+vertical_alignment = 1
+
+[node name="Separador1" type="HSeparator" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+
+[node name="EncabezadoPeriodo" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ESTADO DEL PERÍODO (CIERRE / AUDITORÍA)"
+vertical_alignment = 1
+
+[node name="FilaMes" type="HBoxContainer" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+
+[node name="EstadoMes" type="Label" parent="Centro/Ventana/Contenido/FilaMes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+
+[node name="BotonAlternarMes" type="Button" parent="Centro/Ventana/Contenido/FilaMes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar mes"
+
+[node name="FilaAnio" type="HBoxContainer" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+
+[node name="EstadoAnio" type="Label" parent="Centro/Ventana/Contenido/FilaAnio"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+
+[node name="BotonAlternarAnio" type="Button" parent="Centro/Ventana/Contenido/FilaAnio"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar año"
+
+[node name="Separador2" type="HSeparator" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+
+[node name="EncabezadoExportar" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "EXPORTAR A EXCEL (.xlsx)"
+vertical_alignment = 1
+
+[node name="BotonExportarAnio" type="Button" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exportar Libro del Año"
+custom_minimum_size = Vector2(0, 56)
+
+[node name="DescripcionAnio" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonExportarHistorico" type="Button" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exportar Histórico Completo"
+custom_minimum_size = Vector2(0, 56)
+
+[node name="DescripcionHistorico" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Contabilidad_Historico_Completo.xlsx · Resumen general y una pestaña por cada mes registrado."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Resultado" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+vertical_alignment = 1
+visible = false
+autowrap_mode = 3
+
+[node name="FilaResultado" type="HBoxContainer" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+
+[node name="BotonAbrirCarpeta" type="Button" parent="Centro/Ventana/Contenido/FilaResultado"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Abrir carpeta"
+visible = false
+
+[node name="BotonPermisoAndroid" type="Button" parent="Centro/Ventana/Contenido/FilaResultado"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Permitir guardar en Documentos"
+visible = false
+
+[node name="Pie" type="HBoxContainer" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+alignment = 2
+
+[node name="BotonCerrar" type="Button" parent="Centro/Ventana/Contenido/Pie"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar"

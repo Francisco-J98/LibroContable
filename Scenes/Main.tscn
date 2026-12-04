@@ -1,0 +1,425 @@
+[gd_scene format=3 uid="uid://cw1yjinqpvm3c"]
+
+[ext_resource type="Script" uid="uid://bylyndwq0gaag" path="res://UI/MainController.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/ModalAsiento.tscn" id="2_asiento"]
+[ext_resource type="PackedScene" path="res://Scenes/ModalCategorias.tscn" id="3_categorias"]
+[ext_resource type="PackedScene" path="res://Scenes/ModalExportar.tscn" id="4_exportar"]
+
+[node name="Main" type="Control" unique_id=740874637]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fondo" type="Panel" parent="." unique_id=997021569]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margen" type="MarginContainer" parent="." unique_id=1576168050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Raiz" type="VBoxContainer" parent="Margen" unique_id=466493505]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BarraSuperior" type="PanelContainer" parent="Margen/Raiz" unique_id=1617967343]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Filas" type="VBoxContainer" parent="Margen/Raiz/BarraSuperior" unique_id=406603663]
+layout_mode = 2
+
+[node name="Navegacion" type="HBoxContainer" parent="Margen/Raiz/BarraSuperior/Filas" unique_id=1786054742]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=943499919]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Contabilidad 100tífika"
+vertical_alignment = 1
+
+[node name="Espaciador" type="Control" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=1163501077]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BotonMesAnterior" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=1742676010]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Mes anterior"
+text = "<"
+
+[node name="SelectorMes" type="OptionButton" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=2011294104]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 48)
+layout_mode = 2
+
+[node name="SelectorAnio" type="OptionButton" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=395939186]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+
+[node name="BotonMesSiguiente" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=782193730]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Mes siguiente"
+text = ">"
+
+[node name="BotonHoy" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=50792161]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hoy"
+
+[node name="IndicadorCerrado" type="PanelContainer" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=287759989]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="EtiquetaCerrado" type="Label" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion/IndicadorCerrado" unique_id=381366271]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MES CERRADO"
+vertical_alignment = 1
+
+[node name="BotonCerrarContabilidad" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Navegacion" unique_id=1465043821]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar Contabilidad"
+
+[node name="Filtros" type="HBoxContainer" parent="Margen/Raiz/BarraSuperior/Filas" unique_id=115169835]
+layout_mode = 2
+
+[node name="Buscador" type="LineEdit" parent="Margen/Raiz/BarraSuperior/Filas/Filtros" unique_id=335200374]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Buscar por concepto, notas o categoría…"
+clear_button_enabled = true
+
+[node name="FiltroCategoria" type="OptionButton" parent="Margen/Raiz/BarraSuperior/Filas/Filtros" unique_id=1891461846]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+
+[node name="BotonLimpiarFiltros" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Filtros" unique_id=1895762165]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Limpiar filtros"
+
+[node name="BotonCategorias" type="Button" parent="Margen/Raiz/BarraSuperior/Filas/Filtros" unique_id=855377833]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Categorías"
+
+[node name="BandaKpi" type="GridContainer" parent="Margen/Raiz" unique_id=1895932851]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 4
+
+[node name="KpiSaldoAnterior" type="PanelContainer" parent="Margen/Raiz/BandaKpi" unique_id=883168745]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/BandaKpi/KpiSaldoAnterior" unique_id=1495107970]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TituloKpiSaldoAnterior" type="Label" parent="Margen/Raiz/BandaKpi/KpiSaldoAnterior/Contenido" unique_id=1769867245]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SALDO ANTERIOR"
+vertical_alignment = 1
+
+[node name="ValorSaldoAnterior" type="Label" parent="Margen/Raiz/BandaKpi/KpiSaldoAnterior/Contenido" unique_id=1525555341]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="KpiIngresos" type="PanelContainer" parent="Margen/Raiz/BandaKpi" unique_id=139039614]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/BandaKpi/KpiIngresos" unique_id=1631449739]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TituloKpiIngresos" type="Label" parent="Margen/Raiz/BandaKpi/KpiIngresos/Contenido" unique_id=1060661148]
+unique_name_in_owner = true
+layout_mode = 2
+text = "INGRESOS DEL MES"
+vertical_alignment = 1
+
+[node name="ValorIngresos" type="Label" parent="Margen/Raiz/BandaKpi/KpiIngresos/Contenido" unique_id=876535840]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="KpiGastos" type="PanelContainer" parent="Margen/Raiz/BandaKpi" unique_id=285573348]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/BandaKpi/KpiGastos" unique_id=1585504752]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TituloKpiGastos" type="Label" parent="Margen/Raiz/BandaKpi/KpiGastos/Contenido" unique_id=1632089988]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GASTOS DEL MES"
+vertical_alignment = 1
+
+[node name="ValorGastos" type="Label" parent="Margen/Raiz/BandaKpi/KpiGastos/Contenido" unique_id=1334220831]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="KpiSaldoActual" type="PanelContainer" parent="Margen/Raiz/BandaKpi" unique_id=1833280735]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/BandaKpi/KpiSaldoActual" unique_id=504475996]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TituloKpiSaldoActual" type="Label" parent="Margen/Raiz/BandaKpi/KpiSaldoActual/Contenido" unique_id=1009384820]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SALDO ACTUAL"
+vertical_alignment = 1
+
+[node name="ValorSaldoActual" type="Label" parent="Margen/Raiz/BandaKpi/KpiSaldoActual/Contenido" unique_id=180211017]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BalanceMes" type="Label" parent="Margen/Raiz/BandaKpi/KpiSaldoActual/Contenido" unique_id=800289468]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Balance del mes: 0,00 €"
+vertical_alignment = 1
+
+[node name="AreaLibros" type="BoxContainer" parent="Margen/Raiz" unique_id=1088433209]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LibroIngresos" type="PanelContainer" parent="Margen/Raiz/AreaLibros" unique_id=599864331]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos" unique_id=2097041538]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CabeceraIngresos" type="PanelContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido" unique_id=1073904463]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Fila" type="HBoxContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/CabeceraIngresos" unique_id=1142483659]
+layout_mode = 2
+
+[node name="TituloIngresos" type="Label" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/CabeceraIngresos/Fila" unique_id=377142319]
+unique_name_in_owner = true
+layout_mode = 2
+text = "INGRESOS (Debe)"
+vertical_alignment = 1
+
+[node name="TotalIngresos" type="Label" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/CabeceraIngresos/Fila" unique_id=1715943544]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total: 0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BotonAnadirIngreso" type="Button" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/CabeceraIngresos/Fila" unique_id=1592175919]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Añadir Ingreso"
+
+[node name="MargenColumnas" type="MarginContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido" unique_id=1445098813]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="ColumnasIngresos" type="HBoxContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/MargenColumnas" unique_id=188875529]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ColFecha" type="Label" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/MargenColumnas/ColumnasIngresos" unique_id=853332345]
+layout_mode = 2
+text = "Fecha"
+vertical_alignment = 1
+
+[node name="ColConcepto" type="Label" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/MargenColumnas/ColumnasIngresos" unique_id=66224943]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Concepto · Categoría"
+vertical_alignment = 1
+
+[node name="ColImporte" type="Label" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/MargenColumnas/ColumnasIngresos" unique_id=1774413641]
+layout_mode = 2
+text = "Importe"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ColAcciones" type="Control" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/MargenColumnas/ColumnasIngresos" unique_id=114153764]
+layout_mode = 2
+
+[node name="Desplazamiento" type="ScrollContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido" unique_id=1593462375]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ListaIngresos" type="VBoxContainer" parent="Margen/Raiz/AreaLibros/LibroIngresos/Contenido/Desplazamiento" unique_id=2102126308]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="LibroGastos" type="PanelContainer" parent="Margen/Raiz/AreaLibros" unique_id=229081079]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Contenido" type="VBoxContainer" parent="Margen/Raiz/AreaLibros/LibroGastos" unique_id=361280465]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CabeceraGastos" type="PanelContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido" unique_id=801020236]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Fila" type="HBoxContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/CabeceraGastos" unique_id=1451910315]
+layout_mode = 2
+
+[node name="TituloGastos" type="Label" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/CabeceraGastos/Fila" unique_id=1498950295]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GASTOS (Haber)"
+vertical_alignment = 1
+
+[node name="TotalGastos" type="Label" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/CabeceraGastos/Fila" unique_id=319521782]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total: 0,00 €"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BotonAnadirGasto" type="Button" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/CabeceraGastos/Fila" unique_id=2013909990]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Añadir Gasto"
+
+[node name="MargenColumnas" type="MarginContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido" unique_id=335509888]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="ColumnasGastos" type="HBoxContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/MargenColumnas" unique_id=261550110]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ColFecha" type="Label" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/MargenColumnas/ColumnasGastos" unique_id=1145625257]
+layout_mode = 2
+text = "Fecha"
+vertical_alignment = 1
+
+[node name="ColConcepto" type="Label" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/MargenColumnas/ColumnasGastos" unique_id=1259849427]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Concepto · Categoría"
+vertical_alignment = 1
+
+[node name="ColImporte" type="Label" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/MargenColumnas/ColumnasGastos" unique_id=1360218028]
+layout_mode = 2
+text = "Importe"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ColAcciones" type="Control" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/MargenColumnas/ColumnasGastos" unique_id=850719324]
+layout_mode = 2
+
+[node name="Desplazamiento" type="ScrollContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido" unique_id=918842212]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ListaGastos" type="VBoxContainer" parent="Margen/Raiz/AreaLibros/LibroGastos/Contenido/Desplazamiento" unique_id=853724216]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="TemporizadorBusqueda" type="Timer" parent="." unique_id=1910448072]
+unique_name_in_owner = true
+wait_time = 0.3
+one_shot = true
+
+[node name="ModalAsiento" parent="." unique_id=1120644651 instance=ExtResource("2_asiento")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ModalCategorias" parent="." unique_id=1637095167 instance=ExtResource("3_categorias")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ModalExportar" parent="." unique_id=1166560949 instance=ExtResource("4_exportar")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="DialogoConfirmacion" type="ConfirmationDialog" parent="." unique_id=2022806748]
+unique_name_in_owner = true
+title = "Confirmar eliminación"
+size = Vector2i(560, 200)
+ok_button_text = "Eliminar"
+dialog_autowrap = true
+cancel_button_text = "Cancelar"
+
+[node name="DialogoAviso" type="AcceptDialog" parent="." unique_id=1173900579]
+unique_name_in_owner = true
+title = "Aviso"
+size = Vector2i(520, 180)
+ok_button_text = "Entendido"
+dialog_autowrap = true

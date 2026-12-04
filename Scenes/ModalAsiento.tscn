@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/ModalAsientoController.cs" id="1_script"]
+
+[node name="ModalAsiento" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Velo" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Ventana" type="PanelContainer" parent="Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Ventana"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titulo" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nuevo asiento"
+vertical_alignment = 1
+
+[node name="Formulario" type="GridContainer" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="EtiquetaFecha" type="Label" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+text = "Fecha"
+vertical_alignment = 1
+
+[node name="FilaFecha" type="HBoxContainer" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CampoFecha" type="LineEdit" parent="Centro/Ventana/Contenido/Formulario/FilaFecha"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "dd/mm/aaaa"
+
+[node name="BotonHoy" type="Button" parent="Centro/Ventana/Contenido/Formulario/FilaFecha"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hoy"
+
+[node name="EtiquetaCategoria" type="Label" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+text = "Categoría"
+vertical_alignment = 1
+
+[node name="SelectorCategoria" type="OptionButton" parent="Centro/Ventana/Contenido/Formulario"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EtiquetaConcepto" type="Label" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+text = "Concepto"
+vertical_alignment = 1
+
+[node name="CampoConcepto" type="LineEdit" parent="Centro/Ventana/Contenido/Formulario"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Ej.: Nómina de noviembre"
+
+[node name="EtiquetaImporte" type="Label" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+text = "Importe (€)"
+vertical_alignment = 1
+
+[node name="CampoImporte" type="LineEdit" parent="Centro/Ventana/Contenido/Formulario"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "0,00"
+
+[node name="EtiquetaNotas" type="Label" parent="Centro/Ventana/Contenido/Formulario"]
+layout_mode = 2
+text = "Notas"
+vertical_alignment = 1
+
+[node name="CampoNotas" type="TextEdit" parent="Centro/Ventana/Contenido/Formulario"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Opcional"
+wrap_mode = 1
+
+[node name="Errores" type="Label" parent="Centro/Ventana/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+vertical_alignment = 1
+visible = false
+
+[node name="Botones" type="HBoxContainer" parent="Centro/Ventana/Contenido"]
+layout_mode = 2
+alignment = 2
+
+[node name="BotonCancelar" type="Button" parent="Centro/Ventana/Contenido/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancelar"
+
+[node name="BotonGuardar" type="Button" parent="Centro/Ventana/Contenido/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Guardar"
